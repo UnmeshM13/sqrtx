@@ -1,0 +1,2 @@
+# sqrtx
+LeetCode: Sqrt(x)

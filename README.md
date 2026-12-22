@@ -1,5 +1,7 @@
 # Sqrt(x)
 
+> 🤖 **Automation Note:** This solution code was authored by **Unmesh**. The repository creation, AI explanation, and GitHub syncing were fully automated using LeetSync. For details on how this repository was generated, see [Automation.md](Automation.md).
+
 **Difficulty:** Easy | **Tags:** Math, Binary Search, Newton's Method  
 **LeetCode Link:** https://leetcode.com/problems/sqrtx/
 
@@ -39,16 +41,31 @@ Explanation: The square root of 8 is 2.82842..., and since we round it down to t
 
 ## Solution
 
-```python
-class Solution:
-    def mySqrt(self, x: int) -> int:
-        i = 0
+```cpp
 
-        while i * i <= x:
-            i += 1
+class Solution {
+public:
+    int mySqrt(int x) {
+        int left = 0, right = x;
+        int ans = 0;
 
-        return i - 1
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+
+            if (mid == 0 || mid <= x / mid) {
+                ans = mid;
+                left = mid + 1;
+            }
+            else {
+                right = mid - 1;
+            }
+        }
+
+        return ans;
+    }
+};
+
 ```
 
 ---
-*Synced automatically by [LeetSync](https://github.com) on 2026-09-14.*
+*Authored by **Unmesh** • Synced automatically by [LeetSync](https://github.com) on 2026-12-22.*
